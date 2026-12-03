@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIFE OS — Personal Productivity Command Center</title>
+    
+    <!-- Google Fonts: Inter for clean SaaS typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- RemixIcon CDN for crisp, modern UI icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Main Application Shell -->
+    <div class="app-container">
+        
+        <!-- ================= SIDEBAR NAVIGATION ================= -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="ri-command-fill"></i>
+                    <span>LIFE <strong>OS</strong></span>
+                </div>
+                <button class="icon-btn mobile-close-btn" id="close-sidebar-btn" aria-label="Close Menu">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-target="dashboard">
+                    <i class="ri-dashboard-line"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-target="tasks">
+                    <i class="ri-checkbox-circle-line"></i>
+                    <span>Daily Tasks</span>
+                </button>
+                <button class="nav-item" data-target="habits">
+                    <i class="ri-fire-line"></i>
+                    <span>Habit Tracker</span>
+                </button>
+                <button class="nav-item" data-target="study">
+                    <i class="ri-book-open-line"></i>
+                    <span>Study Tracker</span>
+                </button>
+                <button class="nav-item" data-target="goals">
+                    <i class="ri-flag-line"></i>
+                    <span>Goals</span>
+                </button>
+                <button class="nav-item" data-target="analytics">
+                    <i class="ri-bar-chart-box-line"></i>
+                    <span>Analytics</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="nav-item" data-target="settings">
+                    <i class="ri-settings-4-line"></i>
+                    <span>Settings</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Mobile Drawer Backdrop Overlay -->
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <!-- ================= MAIN CONTENT AREA ================= -->
+        <main class="main-content">
+            
+            <!-- Top Header Bar -->
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button class="icon-btn mobile-menu-btn" id="open-sidebar-btn" aria-label="Open Menu">
+                        <i class="ri-menu-2-line"></i>
+                    </button>
+                    <div class="live-datetime">
+                        <span id="current-date">Loading date...</span>
+                        <span class="separator">•</span>
+                        <span id="live-clock">00:00:00</span>
+                    </div>
+                </div>
+                <div class="top-bar-right">
+                    <div class="user-badge">
+                        <div class="avatar" id="header-avatar">U</div>
+                        <span id="header-username">Commander</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ================= VIEW 1: DASHBOARD OVERVIEW ================= -->
+            <section id="dashboard" class="view-section active">
+                <div class="section-header">
+                    <div>
+                        <h1 id="dynamic-greeting">Good Morning, Commander</h1>
+                        <p class="subtitle">Here is your daily command overview.</p>
+                    </div>
+                </div>
+
+                <!-- Motivational Quote Banner -->
+                <div class="card quote-card">
+                    <i class="ri-double-quotes-l quote-icon"></i>
+                    <div>
+                        <p id="daily-quote">"Focus on being productive instead of busy."</p>
+                        <span id="quote-author" class="muted-text">— Tim Ferriss</span>
+                    </div>
+                </div>
+
+                <!-- KPI Summary Cards -->
+                <div class="kpi-grid">
+                    <div class="card kpi-card">
+                        <div class="kpi-header">
+                            <span>Tasks Completed</span>
+                            <i class="ri-task-line accent-purple"></i>
+                        </div>
+                        <h2 id="dash-tasks-count">0 / 0</h2>
+                        <p class="kpi-sub" id="dash-tasks-percent">0% completion rate</p>
+                    </div>
+
+                    <div class="card kpi-card">
+                        <div class="kpi-header">
+                            <span>Habit Score</span>
+                            <i class="ri-fire-line accent-teal"></i>
+                        </div>
+                        <h2 id="dash-habits-percent">0%</h2>
+                        <p class="kpi-sub" id="dash-habits-count">0 / 7 completed today</p>
+                    </div>
+
+                    <div class="card kpi-card">
+                        <div class="kpi-header">
+                            <span>Study Hours (Today)</span>
+                            <i class="ri-time-line accent-purple"></i>
+                        </div>
+                        <h2 id="dash-study-hours">0.0 hrs</h2>
+                        <p class="kpi-sub" id="dash-study-sessions">0 sessions logged</p>
+                    </div>
+
+                    <div class="card kpi-card">
+                        <div class="kpi-header">
+                            <span>Active Goals</span>
+                            <i class="ri-trophy-line accent-teal"></i>
+                        </div>
+                        <h2 id="dash-active-goals">0</h2>
+                        <p class="kpi-sub" id="dash-avg-goal-progress">0% average progress</p>
+                    </div>
+                </div>
+
+                <!-- Overview of Today's Activities -->
+                <div class="dashboard-split">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Priority Tasks Today</h3>
+                        </div>
+                        <ul class="activity-list" id="dash-priority-tasks">
+                            <li class="empty-state">No pending tasks for today.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Recent Study Logs</h3>
+                        </div>
+                        <ul class="activity-list" id="dash-recent-studies">
+                            <li class="empty-state">No study sessions logged yet.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 2: DAILY TASK MANAGER ================= -->
+            <section id="tasks" class="view-section">
+                <div class="section-header">
+                    <div>
+                        <h1>Daily Task Manager</h1>
+                        <p class="subtitle">Organize, prioritize, and execute your daily action items.</p>
+                    </div>
+                    <div class="progress-pill">
+                        <span>Completion: <strong id="task-completion-rate">0%</strong></span>
+                    </div>
+                </div>
+
+                <!-- Add / Edit Task Form -->
+                <div class="card">
+                    <form id="task-form" class="inline-form">
+                        <input type="hidden" id="task-edit-id">
+                        <input type="text" id="task-title" placeholder="What needs to be done?" required>
+                        
+                        <select id="task-category" aria-label="Task Category">
+                            <option value="Work">Work</option>
+                            <option value="Study">Study</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Fitness">Fitness</option>
+                        </select>
+
+                        <select id="task-priority" aria-label="Task Priority">
+                            <option value="High">High Priority</option>
+                            <option value="Medium" selected>Medium Priority</option>
+                            <option value="Low">Low Priority</option>
+                        </select>
+
+                        <button type="submit" class="btn btn-primary" id="task-submit-btn">
+                            <i class="ri-add-line"></i> Add Task
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Task Lists (Pending vs Completed) -->
+                <div class="tasks-layout">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Pending Tasks (<span id="pending-tasks-count">0</span>)</h3>
+                        </div>
+                        <ul class="task-list" id="pending-tasks-list">
+                            <li class="empty-state">No pending tasks. Add one above!</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Completed Tasks (<span id="completed-tasks-count">0</span>)</h3>
+                        </div>
+                        <ul class="task-list" id="completed-tasks-list">
+                            <li class="empty-state">No completed tasks yet.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 3: HABIT TRACKER ================= -->
+            <section id="habits" class="view-section">
+                <div class="section-header">
+                    <div>
+                        <h1>Habit Tracker</h1>
+                        <p class="subtitle">Build consistency through daily non-negotiables.</p>
+                    </div>
+                    <div class="progress-pill">
+                        <span>Daily Progress: <strong id="habit-completion-rate">0%</strong></span>
+                    </div>
+                </div>
+
+                <!-- Visual Progress Bar -->
+                <div class="card">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="habit-progress-bar" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <!-- Habits Grid -->
+                <div class="habits-grid" id="habits-container"></div>
+            </section>
+
+            <!-- ================= VIEW 4: STUDY TRACKER ================= -->
+            <section id="study" class="view-section">
+                <div class="section-header">
+                    <div>
+                        <h1>Study Tracker</h1>
+                        <p class="subtitle">Log deep-work learning sessions and track subject mastery.</p>
+                    </div>
+                </div>
+
+                <!-- Log Study Session Form -->
+                <div class="card">
+                    <form id="study-form" class="inline-form">
+                        <select id="study-subject" required aria-label="Study Subject">
+                            <option value="Python">Python</option>
+                            <option value="SQL">SQL</option>
+                            <option value="Excel">Excel</option>
+                            <option value="Power BI">Power BI</option>
+                            <option value="AI Automation">AI Automation</option>
+                            <option value="Web Development">Web Development</option>
+                        </select>
+
+                        <input type="number" id="study-duration" placeholder="Minutes (e.g., 60)" min="5" max="720" required>
+                        <input type="text" id="study-notes" placeholder="Topic covered (optional)">
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="ri-timer-flash-line"></i> Log Session
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Study Stats & Logs -->
+                <div class="kpi-grid">
+                    <div class="card kpi-card">
+                        <span class="muted-text">Today's Study Time</span>
+                        <h2 id="study-today-total">0.0 hrs</h2>
+                    </div>
+                    <div class="card kpi-card">
+                        <span class="muted-text">This Week's Study Time</span>
+                        <h2 id="study-week-total">0.0 hrs</h2>
+                    </div>
+                    <div class="card kpi-card">
+                        <span class="muted-text">Top Subject</span>
+                        <h2 id="study-top-subject">—</h2>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Session History</h3>
+                    </div>
+                    <ul class="activity-list" id="study-history-list">
+                        <li class="empty-state">No study sessions recorded yet.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 5: GOALS SECTION ================= -->
+            <section id="goals" class="view-section">
+                <div class="section-header">
+                    <div>
+                        <h1>Goals Command</h1>
+                        <p class="subtitle">Track short-term sprints and long-term milestones.</p>
+                    </div>
+                </div>
+
+                <!-- Create Goal Form -->
+                <div class="card">
+                    <form id="goal-form" class="inline-form">
+                        <input type="text" id="goal-title" placeholder="Goal title (e.g., Build 5 Python Projects)" required>
+                        
+                        <select id="goal-type" aria-label="Goal Horizon">
+                            <option value="Short-Term">Short-Term</option>
+                            <option value="Long-Term">Long-Term</option>
+                        </select>
+
+                        <input type="date" id="goal-deadline" required aria-label="Target Date">
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="ri-flag-2-line"></i> Create Goal
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Goals Container -->
+                <div class="goals-grid" id="goals-container">
+                    <p class="empty-state">No goals created yet. Set your first milestone above!</p>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 6: ANALYTICS SECTION ================= -->
+            <section id="analytics" class="view-section">
+                <div class="section-header">
+                    <div>
+                        <h1>Performance Analytics</h1>
+                        <p class="subtitle">Data-driven insights into your focus, habits, and output.</p>
+                    </div>
+                    <div class="progress-pill">
+                        <span>Productivity Score: <strong id="overall-productivity-score">0 / 100</strong></span>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="card chart-card">
+                        <h3>Weekly Study Hours</h3>
+                        <div class="canvas-wrapper">
+                            <canvas id="weeklyStudyChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card chart-card">
+                        <h3>Subject Distribution</h3>
+                        <div class="canvas-wrapper">
+                            <canvas id="subjectDistributionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card chart-card">
+                        <h3>Task & Habit Performance</h3>
+                        <div class="canvas-wrapper">
+                            <canvas id="productivityOverviewChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW 7: SETTINGS ================= -->
+            <section id="settings" class="view-section">
+                <div class="section-header">
+                    <div>
+                        <h1>System Settings</h1>
+                        <p class="subtitle">Customize your profile, theme, and local data storage.</p>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+                    <!-- Profile Settings -->
+                    <div class="card">
+                        <h3>Personal Profile</h3>
+                        <form id="profile-form" class="stacked-form">
+                            <div class="form-group">
+                                <label for="settings-username">Display Name</label>
+                                <input type="text" id="settings-username" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="settings-role">Focus Title / Tagline</label>
+                                <input type="text" id="settings-role" placeholder="e.g., Data Analyst in Training">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Profile</button>
+                        </form>
+                    </div>
+
+                    <!-- Appearance & Data Management -->
+                    <div class="card">
+                        <h3>Appearance & Data</h3>
+                        <div class="setting-row">
+                            <div>
+                                <strong>Theme Mode</strong>
+                                <p class="muted-text">Switch between Dark Charcoal and Light Mode</p>
+                            </div>
+                            <button type="button" class="btn btn-secondary" id="theme-toggle-btn">
+                                <i class="ri-sun-line"></i> Toggle Theme
+                            </button>
+                        </div>
+
+                        <hr class="divider">
+
+                        <div class="setting-row">
+                            <div>
+                                <strong>Demo Showcase Data</strong>
+                                <p class="muted-text">Populate sample tasks, study logs, and goals for preview</p>
+                            </div>
+                            <button type="button" class="btn btn-secondary" id="load-demo-btn">
+                                <i class="ri-magic-line"></i> Load Demo
+                            </button>
+                        </div>
+
+                        <hr class="divider">
+
+                        <div class="setting-row">
+                            <div>
+                                <strong class="danger-text">Reset Application Data</strong>
+                                <p class="muted-text">Permanently delete all tasks, habits, logs, and goals.</p>
+                            </div>
+                            <button type="button" class="btn btn-danger" id="reset-data-btn">
+                                <i class="ri-delete-bin-line"></i> Reset Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom Application Logic (Loaded as ES Module for Firebase CDN imports) -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>
